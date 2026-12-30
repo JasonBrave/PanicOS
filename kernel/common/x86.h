@@ -130,7 +130,7 @@ static inline unsigned int xchg(volatile unsigned int *addr, unsigned int newval
 	unsigned int result;
 
 	// The + in "+m" denotes a read-modify-write operand.
-	__asm__ volatile("lock; xchgl %0, %1" : "+m"(*addr), "=a"(result) : "1"(newval) : "cc");
+	__asm__ volatile("lock; xchgl %0, %1" : "+m"(*addr), "=a"(result) : "1"(newval) : "cc", "memory");
 	return result;
 }
 
@@ -141,7 +141,7 @@ static inline unsigned int rcr2(void) {
 }
 
 static inline void lcr3(unsigned int val) {
-	__asm__ volatile("movl %0,%%cr3" : : "r"(val));
+	__asm__ volatile("movl %0,%%cr3" : : "r"(val) : "memory");
 }
 
 // PAGEBREAK: 36
